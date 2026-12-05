@@ -24,9 +24,9 @@
 - Sales Company Due Diligence: ANAF status, 5-year ANAF financials, portal.just.ro court cases, admin name search, CRM brief
 
 ## Next (in order)
-- Phase 4 (in progress): Language switch (EN/RO), Romanian default; fix invoice strict type errors first
-- Phase 6: Gross-to-net salary, overtime/night pay
+- Phase 6 (in progress, immediate priority): Gross-to-net salary and overtime/night pay; verify official 2026 rules, test calculations and both tool flows
+- Phase 4 (deferred): Complete language switch/localization and remaining errors during the later combined localization and multi-error review
 - Phase 7: PFA vs SRL simulator
 - Phase 5: Invoice generator (may be scrapped)
 - Phase 8b: Audit & fix earlier phases
-- [HOLD] Salary, overtime/night pay, PFA vs SRL (need official rates from user)
+- [HOLD] PFA vs SRL (needs verified official rates)

@@ -17,6 +17,8 @@ import { Route as ToolsFinanceInvoiceReviewRouteImport } from './routes/tools.fi
 import { Route as ToolsFinanceLoanCalculatorRouteImport } from './routes/tools.finance.loan-calculator'
 import { Route as ToolsFinancePaymentDueDateRouteImport } from './routes/tools.finance.payment-due-date'
 import { Route as ToolsFinanceVatCalculatorRouteImport } from './routes/tools.finance.vat-calculator'
+import { Route as ToolsHrOvertimeCalculatorRouteImport } from './routes/tools.hr.overtime-calculator'
+import { Route as ToolsHrSalaryCalculatorRouteImport } from './routes/tools.hr.salary-calculator'
 import { Route as ToolsHrVacationTrackerRouteImport } from './routes/tools.hr.vacation-tracker'
 import { Route as ToolsHrWorkingDaysRouteImport } from './routes/tools.hr.working-days'
 import { Route as ToolsSalesCommissionCalculatorRouteImport } from './routes/tools.sales.commission-calculator'
@@ -71,6 +73,17 @@ const ToolsFinanceVatCalculatorRoute =
     path: '/tools/finance/vat-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ToolsHrOvertimeCalculatorRoute =
+  ToolsHrOvertimeCalculatorRouteImport.update({
+    id: '/tools/hr/overtime-calculator',
+    path: '/tools/hr/overtime-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ToolsHrSalaryCalculatorRoute = ToolsHrSalaryCalculatorRouteImport.update({
+  id: '/tools/hr/salary-calculator',
+  path: '/tools/hr/salary-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsHrVacationTrackerRoute = ToolsHrVacationTrackerRouteImport.update({
   id: '/tools/hr/vacation-tracker',
   path: '/tools/hr/vacation-tracker',
@@ -120,6 +133,8 @@ export interface FileRoutesByFullPath {
   '/tools/finance/loan-calculator': typeof ToolsFinanceLoanCalculatorRoute
   '/tools/finance/payment-due-date': typeof ToolsFinancePaymentDueDateRoute
   '/tools/finance/vat-calculator': typeof ToolsFinanceVatCalculatorRoute
+  '/tools/hr/overtime-calculator': typeof ToolsHrOvertimeCalculatorRoute
+  '/tools/hr/salary-calculator': typeof ToolsHrSalaryCalculatorRoute
   '/tools/hr/vacation-tracker': typeof ToolsHrVacationTrackerRoute
   '/tools/hr/working-days': typeof ToolsHrWorkingDaysRoute
   '/tools/sales/commission-calculator': typeof ToolsSalesCommissionCalculatorRoute
@@ -137,6 +152,8 @@ export interface FileRoutesByTo {
   '/tools/finance/loan-calculator': typeof ToolsFinanceLoanCalculatorRoute
   '/tools/finance/payment-due-date': typeof ToolsFinancePaymentDueDateRoute
   '/tools/finance/vat-calculator': typeof ToolsFinanceVatCalculatorRoute
+  '/tools/hr/overtime-calculator': typeof ToolsHrOvertimeCalculatorRoute
+  '/tools/hr/salary-calculator': typeof ToolsHrSalaryCalculatorRoute
   '/tools/hr/vacation-tracker': typeof ToolsHrVacationTrackerRoute
   '/tools/hr/working-days': typeof ToolsHrWorkingDaysRoute
   '/tools/sales/commission-calculator': typeof ToolsSalesCommissionCalculatorRoute
@@ -155,6 +172,8 @@ export interface FileRoutesById {
   '/tools/finance/loan-calculator': typeof ToolsFinanceLoanCalculatorRoute
   '/tools/finance/payment-due-date': typeof ToolsFinancePaymentDueDateRoute
   '/tools/finance/vat-calculator': typeof ToolsFinanceVatCalculatorRoute
+  '/tools/hr/overtime-calculator': typeof ToolsHrOvertimeCalculatorRoute
+  '/tools/hr/salary-calculator': typeof ToolsHrSalaryCalculatorRoute
   '/tools/hr/vacation-tracker': typeof ToolsHrVacationTrackerRoute
   '/tools/hr/working-days': typeof ToolsHrWorkingDaysRoute
   '/tools/sales/commission-calculator': typeof ToolsSalesCommissionCalculatorRoute
@@ -174,6 +193,8 @@ export interface FileRouteTypes {
     | '/tools/finance/loan-calculator'
     | '/tools/finance/payment-due-date'
     | '/tools/finance/vat-calculator'
+    | '/tools/hr/overtime-calculator'
+    | '/tools/hr/salary-calculator'
     | '/tools/hr/vacation-tracker'
     | '/tools/hr/working-days'
     | '/tools/sales/commission-calculator'
@@ -191,6 +212,8 @@ export interface FileRouteTypes {
     | '/tools/finance/loan-calculator'
     | '/tools/finance/payment-due-date'
     | '/tools/finance/vat-calculator'
+    | '/tools/hr/overtime-calculator'
+    | '/tools/hr/salary-calculator'
     | '/tools/hr/vacation-tracker'
     | '/tools/hr/working-days'
     | '/tools/sales/commission-calculator'
@@ -208,6 +231,8 @@ export interface FileRouteTypes {
     | '/tools/finance/loan-calculator'
     | '/tools/finance/payment-due-date'
     | '/tools/finance/vat-calculator'
+    | '/tools/hr/overtime-calculator'
+    | '/tools/hr/salary-calculator'
     | '/tools/hr/vacation-tracker'
     | '/tools/hr/working-days'
     | '/tools/sales/commission-calculator'
@@ -226,6 +251,8 @@ export interface RootRouteChildren {
   ToolsFinanceLoanCalculatorRoute: typeof ToolsFinanceLoanCalculatorRoute
   ToolsFinancePaymentDueDateRoute: typeof ToolsFinancePaymentDueDateRoute
   ToolsFinanceVatCalculatorRoute: typeof ToolsFinanceVatCalculatorRoute
+  ToolsHrOvertimeCalculatorRoute: typeof ToolsHrOvertimeCalculatorRoute
+  ToolsHrSalaryCalculatorRoute: typeof ToolsHrSalaryCalculatorRoute
   ToolsHrVacationTrackerRoute: typeof ToolsHrVacationTrackerRoute
   ToolsHrWorkingDaysRoute: typeof ToolsHrWorkingDaysRoute
   ToolsSalesCommissionCalculatorRoute: typeof ToolsSalesCommissionCalculatorRoute
@@ -293,6 +320,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsFinanceVatCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/hr/overtime-calculator': {
+      id: '/tools/hr/overtime-calculator'
+      path: '/tools/hr/overtime-calculator'
+      fullPath: '/tools/hr/overtime-calculator'
+      preLoaderRoute: typeof ToolsHrOvertimeCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/hr/salary-calculator': {
+      id: '/tools/hr/salary-calculator'
+      path: '/tools/hr/salary-calculator'
+      fullPath: '/tools/hr/salary-calculator'
+      preLoaderRoute: typeof ToolsHrSalaryCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/hr/vacation-tracker': {
       id: '/tools/hr/vacation-tracker'
       path: '/tools/hr/vacation-tracker'
@@ -354,6 +395,8 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsFinanceLoanCalculatorRoute: ToolsFinanceLoanCalculatorRoute,
   ToolsFinancePaymentDueDateRoute: ToolsFinancePaymentDueDateRoute,
   ToolsFinanceVatCalculatorRoute: ToolsFinanceVatCalculatorRoute,
+  ToolsHrOvertimeCalculatorRoute: ToolsHrOvertimeCalculatorRoute,
+  ToolsHrSalaryCalculatorRoute: ToolsHrSalaryCalculatorRoute,
   ToolsHrVacationTrackerRoute: ToolsHrVacationTrackerRoute,
   ToolsHrWorkingDaysRoute: ToolsHrWorkingDaysRoute,
   ToolsSalesCommissionCalculatorRoute: ToolsSalesCommissionCalculatorRoute,

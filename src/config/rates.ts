@@ -50,3 +50,31 @@ export function getInitialVatRate(date: string): string {
   const rate = matched ? matched.vat.standard : romanianRateSets.find(set => set.effectiveFrom === null)?.vat.standard;
   return rate == null ? "" : String(rate);
 }
+
+/** Standard full-month, full-time payroll only; bounded to verified 2026 periods. */
+export const PAYROLL_SOURCE = "https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm";
+export const MINIMUM_WAGE_SOURCE = "https://static.anaf.ro/static/3/Ploiesti/20260513160206_comunicat%20ajfp%20arges%20-%20salariul%20minim%20site.pdf";
+export const EXEMPTION_SOURCE = "https://static.anaf.ro/static/3/Ploiesti/20260123091053_comunicat%20ajfp%20arges%20-%20sume%20neimpozitate%20site%20.pdf";
+export const LABOUR_SOURCE = "https://legislatie.just.ro/Public/DetaliiDocumentAfis/128647";
+export const PAYROLL_VERIFIED = "2026-12-05";
+
+export const payrollRules = {
+  cas: 25, cass: 10, incomeTax: 10, cam: 2.25,
+  deductionCeilingAboveMinimum: 2000,
+  deductionBandWidth: 50, deductionBandReduction: 0.5,
+  deductionPercentByDependents: [20, 25, 30, 35, 45] as readonly number[],
+  youthDeductionPercent: 15, schoolChildDeduction: 100,
+};
+export const workPayRules = {
+  overtimeMinimumPremium: 75, nightMinimumPremium: 25,
+  overtimeTimeOffDays: 90, nightReducedHoursPerDay: 1,
+  minimumNightHoursPerShift: 3,
+};
+export const payrollPeriods = [
+  { effectiveFrom: "2026-01-01", effectiveTo: "2026-06-30", minimumWage: 4050, exemptAmount: 300, exemptGrossCeiling: 4300 },
+  { effectiveFrom: "2026-07-01", effectiveTo: "2026-12-31", minimumWage: 4325, exemptAmount: 200, exemptGrossCeiling: 4600 },
+] as const;
+export function getPayrollPeriod(date: string) {
+  if (!validDate(date)) return undefined;
+  return payrollPeriods.find(period => date >= period.effectiveFrom && date <= period.effectiveTo);
+}
