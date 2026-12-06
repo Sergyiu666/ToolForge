@@ -7,6 +7,8 @@ export type ToolHref =
   | "/tools/finance/currency-converter"
   | "/tools/hr/working-days"
   | "/tools/hr/vacation-tracker"
+  | "/tools/hr/salary-calculator"
+  | "/tools/hr/overtime-calculator"
   | "/tools/sales/margin-markup"
   | "/tools/sales/discount-calculator"
   | "/tools/sales/commission-calculator"
@@ -43,11 +45,11 @@ export const categories: Category[] = [
     tagline: "Salary, time-off and hiring utilities.",
     icon: "◎",
     tools: [
-      { name: "Gross to Net Salary", description: "Estimate take-home pay after taxes." },
+      { name: "Gross to Net Salary", description: "Estimate take-home pay after taxes.", live: true, href: "/tools/hr/salary-calculator" },
       { name: "Vacation Day Tracker", description: "Leave used and remaining, excluding Romanian holidays.", live: true, href: "/tools/hr/vacation-tracker" },
       { name: "Job Description Builder", description: "Draft structured job postings." },
       { name: "Working Days Counter", description: "Business days with Romanian public holidays (2024–2027).", live: true, href: "/tools/hr/working-days" },
-      { name: "Overtime & Night Work Pay", description: "Extra pay for overtime and night hours." },
+      { name: "Overtime & Night Work Pay", description: "Extra pay for overtime and night hours.", live: true, href: "/tools/hr/overtime-calculator" },
     ],
   },
   {

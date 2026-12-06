@@ -23,8 +23,13 @@
 ## Phase 8 (complete)
 - Sales Company Due Diligence: ANAF status, 5-year ANAF financials, portal.just.ro court cases, admin name search, CRM brief
 
+## Phase 6 (complete)
+- Gross-to-net salary: verified bounded 2026 periods, deductions, minimum-wage exemption, employee taxes, employer cost and CSV export
+- Overtime/night pay: contractual premiums, paid time-off and shorter-shift alternatives, eligibility and input validation
+- 28 payroll tests; full suite 103 tests passing; both tools checked through HR navigation on desktop and mobile, including Romanian/English, CSV readback and validation
+- Only prerequisite translation-variable crashes were corrected to keep navigation/build working; the broader Phase 4 review remains deferred
+
 ## Next (in order)
-- Phase 6 (in progress, immediate priority): Gross-to-net salary and overtime/night pay; verify official 2026 rules, test calculations and both tool flows
 - Phase 4 (deferred): Complete language switch/localization and remaining errors during the later combined localization and multi-error review
 - Phase 7: PFA vs SRL simulator
 - Phase 5: Invoice generator (may be scrapped)

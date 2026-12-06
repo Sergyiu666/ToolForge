@@ -22,3 +22,5 @@
 - The bundled OMFP account catalog is a dated consolidated reference with source attribution; imported account lists replace it only after confirmation so organizational codes remain authoritative.
 - Company due diligence reads only public official sources (ANAF fiscal + bilant, portal.just.ro); administrator names are user-supplied because ANAF/ONRC do not expose them free, and person name matches are labeled potential.
 - UI localization uses a shared React language context and explicit translation dictionary; storage is read after hydration to preserve SSR consistency, and imported data plus ERP column identifiers remain unchanged.
+- Payroll and work-pay arithmetic lives in the client-safe tested payroll helper; statutory defaults and bounded verified periods stay in the shared rates configuration so unknown dates never inherit tax rules.
+- Phase-specific payroll translations extend the shared dictionary separately so new tools can be bilingual without coupling delivery to the deferred cross-module localization sweep.
