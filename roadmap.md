@@ -1,5 +1,8 @@
 # Toolforge roadmap
 
+## Homepage refresh
+- [ ] Bento spotlight layout, category filters, catalog-backed quick links and Romanian/English labels; verify desktop and mobile.
+
 ## Done
 - Bulk CUI lookup (ANAF v9, CSV/XLSX import, postal review, exports)
 - Navigation: Finance & Accounting, HR, Sales; shared rates file (src/config/rates.ts)
