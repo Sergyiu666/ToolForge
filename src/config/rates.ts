@@ -64,6 +64,10 @@ export const payrollRules = {
   deductionBandWidth: 50, deductionBandReduction: 0.5,
   deductionPercentByDependents: [20, 25, 30, 35, 45] as readonly number[],
   youthDeductionPercent: 15, schoolChildDeduction: 100,
+  // Annual caps per category (EUR, converted at a user-entered rate): voluntary pension and voluntary health insurance.
+  voluntaryPensionAnnualEur: 400, healthInsuranceAnnualEur: 400,
+  // Meal tickets: CASS and income tax apply; CAS and CAM do not.
+  mealTicketCass: 10,
 };
 export const workPayRules = {
   overtimeMinimumPremium: 75, nightMinimumPremium: 25,

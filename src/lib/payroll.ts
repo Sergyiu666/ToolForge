@@ -4,6 +4,7 @@ export type SalaryInput = {
   date: string; baseSalary: number; bonuses: number; mainJob: boolean;
   minimumExemptionConfirmed: boolean; dependents: number; youthEligible: boolean;
   schoolChildren: number; otherDeductions: number;
+  mealTickets?: number; mealTicketValue?: number; pillar3?: number; healthInsurance?: number; unionDues?: number; eurRate?: number;
 };
 export const money = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
 const nonnegative = (value: number) => Number.isFinite(value) && value >= 0;
@@ -15,6 +16,9 @@ export function salaryEstimate(input: SalaryInput) {
     || !Number.isInteger(input.dependents) || !Number.isInteger(input.schoolChildren)) {
     return { error: "Enter valid non-negative amounts and whole counts." } as const;
   }
+  const extras = [input.mealTickets ?? 0, input.mealTicketValue ?? 0, input.pillar3 ?? 0, input.healthInsurance ?? 0, input.unionDues ?? 0, input.eurRate ?? 0];
+  if (!extras.every(nonnegative) || !Number.isInteger(input.mealTickets ?? 0)) return { error: "Enter valid non-negative amounts and whole counts." } as const;
+  if (((input.pillar3 ?? 0) > 0 || (input.healthInsurance ?? 0) > 0) && !((input.eurRate ?? 0) > 0)) return { error: "Enter the EUR/RON rate to cap pension and health insurance deductions." } as const;
   if (input.baseSalary < period.minimumWage) return { error: "Base salary is below the full-time minimum for this month." } as const;
   const gross = money(input.baseSalary + input.bonuses);
   const exempt = input.mainJob && input.minimumExemptionConfirmed && input.baseSalary === period.minimumWage
@@ -29,14 +33,21 @@ export function salaryEstimate(input: SalaryInput) {
   const basicDeduction = input.mainJob && withinCeiling ? money(period.minimumWage * Math.max(0, initialPercent - band * payrollRules.deductionBandReduction) / 100) : 0;
   const youthDeduction = input.mainJob && withinCeiling && input.youthEligible ? money(period.minimumWage * payrollRules.youthDeductionPercent / 100) : 0;
   const childDeduction = input.mainJob ? input.schoolChildren * payrollRules.schoolChildDeduction : 0;
-  const availableTaxBase = Math.max(0, money(contributionBase - cas - cass));
+  const mealValue = money((input.mealTickets ?? 0) * (input.mealTicketValue ?? 0));
+  const mealCass = Math.round(mealValue * payrollRules.mealTicketCass / 100);
+  const monthlyCap = (eur: number) => money(eur * (input.eurRate ?? 0) / 12);
+  const pillar3Deduction = input.mainJob ? Math.min(input.pillar3 ?? 0, monthlyCap(payrollRules.voluntaryPensionAnnualEur)) : 0;
+  const healthDeduction = input.mainJob ? Math.min(input.healthInsurance ?? 0, monthlyCap(payrollRules.healthInsuranceAnnualEur)) : 0;
+  const unionDeduction = input.mainJob ? (input.unionDues ?? 0) : 0;
+  const availableTaxBase = Math.max(0, money(contributionBase - cas - cass + mealValue - mealCass));
   const personalDeduction = Math.min(availableTaxBase, money(basicDeduction + youthDeduction + childDeduction));
-  const otherDeduction = input.mainJob ? Math.min(Math.max(0, availableTaxBase - personalDeduction), input.otherDeductions) : 0;
+  const otherDeduction = input.mainJob ? Math.min(Math.max(0, availableTaxBase - personalDeduction), money(input.otherDeductions + pillar3Deduction + healthDeduction + unionDeduction)) : 0;
   const taxBase = Math.max(0, money(availableTaxBase - personalDeduction - otherDeduction));
   const incomeTax = Math.round(taxBase * payrollRules.incomeTax / 100);
   return { gross, exempt, contributionBase, cas, cass, cam, basicDeduction, youthDeduction, childDeduction,
-    personalDeduction, otherDeduction, taxBase, incomeTax, net: money(gross - cas - cass - incomeTax),
-    employerCost: money(gross + cam), totalTaxes: money(cas + cass + incomeTax + cam) };
+    personalDeduction, otherDeduction, pillar3Deduction, healthDeduction, unionDeduction, mealValue, mealCass,
+    taxBase, incomeTax, net: money(gross - cas - cass - mealCass - incomeTax), totalNet: money(gross - cas - cass - mealCass - incomeTax + mealValue),
+    employerCost: money(gross + cam), totalTaxes: money(cas + cass + mealCass + incomeTax + cam) };
 }
 
 export type WorkPayInput = {

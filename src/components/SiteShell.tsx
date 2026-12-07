@@ -4,6 +4,7 @@ import { categories } from "@/lib/tools";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from '@/components/LanguageProvider';
+import { CommandPalette } from '@/components/CommandPalette';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -15,10 +16,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <Link to="/" className="font-display text-xl font-bold">
             Tool<span className="text-gradient">forge</span>
           </Link>
-          <div role="group" aria-label="Language / Limbă" className="flex shrink-0 gap-1 sm:order-last">
+          <div className="flex shrink-0 items-center gap-2 sm:order-last"><CommandPalette /><div role="group" aria-label="Language / Limbă" className="flex gap-1">
             <Button size="sm" variant={language === 'ro' ? 'secondary' : 'ghost'} aria-pressed={language === 'ro'} onClick={() => setLanguage('ro')}>RO</Button>
             <Button size="sm" variant={language === 'en' ? 'secondary' : 'ghost'} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</Button>
-          </div>
+          </div></div>
           <div className="flex w-full flex-wrap gap-1 text-sm text-muted-foreground sm:w-auto">
             {categories.map((c) => (
               <DropdownMenu key={c.slug}>
