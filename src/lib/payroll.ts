@@ -5,6 +5,7 @@ export type SalaryInput = {
   minimumExemptionConfirmed: boolean; dependents: number; youthEligible: boolean;
   schoolChildren: number; otherDeductions: number;
   mealTickets?: number; mealTicketValue?: number; pillar3?: number; healthInsurance?: number; unionDues?: number; eurRate?: number;
+  pillar3UsedEur?: number; healthUsedEur?: number;
 };
 export const money = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
 const nonnegative = (value: number) => Number.isFinite(value) && value >= 0;
@@ -16,28 +17,30 @@ export function salaryEstimate(input: SalaryInput) {
     || !Number.isInteger(input.dependents) || !Number.isInteger(input.schoolChildren)) {
     return { error: "Enter valid non-negative amounts and whole counts." } as const;
   }
-  const extras = [input.mealTickets ?? 0, input.mealTicketValue ?? 0, input.pillar3 ?? 0, input.healthInsurance ?? 0, input.unionDues ?? 0, input.eurRate ?? 0];
+  const extras = [input.mealTickets ?? 0, input.mealTicketValue ?? 0, input.pillar3 ?? 0, input.healthInsurance ?? 0, input.unionDues ?? 0, input.eurRate ?? 0, input.pillar3UsedEur ?? 0, input.healthUsedEur ?? 0];
   if (!extras.every(nonnegative) || !Number.isInteger(input.mealTickets ?? 0)) return { error: "Enter valid non-negative amounts and whole counts." } as const;
   if (((input.pillar3 ?? 0) > 0 || (input.healthInsurance ?? 0) > 0) && !((input.eurRate ?? 0) > 0)) return { error: "Enter the EUR/RON rate to cap pension and health insurance deductions." } as const;
+  if ((input.mealTickets ?? 0) > 0 && !((input.mealTicketValue ?? 0) > 0)) return { error: "Enter a positive meal ticket value." } as const;
   if (input.baseSalary < period.minimumWage) return { error: "Base salary is below the full-time minimum for this month." } as const;
   const gross = money(input.baseSalary + input.bonuses);
+  const mealValue = money((input.mealTickets ?? 0) * (input.mealTicketValue ?? 0));
+  const deductionGross = money(gross + mealValue);
   const exempt = input.mainJob && input.minimumExemptionConfirmed && input.baseSalary === period.minimumWage
     && gross <= period.exemptGrossCeiling ? period.exemptAmount : 0;
   const contributionBase = money(gross - exempt);
   const cas = Math.round(contributionBase * payrollRules.cas / 100);
   const cass = Math.round(contributionBase * payrollRules.cass / 100);
   const cam = Math.round(contributionBase * payrollRules.cam / 100);
-  const withinCeiling = gross <= period.minimumWage + payrollRules.deductionCeilingAboveMinimum;
+  const withinCeiling = deductionGross <= period.minimumWage + payrollRules.deductionCeilingAboveMinimum;
   const initialPercent = payrollRules.deductionPercentByDependents[Math.min(input.dependents, 4)] ?? 0;
-  const band = Math.max(0, Math.ceil((gross - period.minimumWage) / payrollRules.deductionBandWidth));
+  const band = Math.max(0, Math.ceil((deductionGross - period.minimumWage) / payrollRules.deductionBandWidth));
   const basicDeduction = input.mainJob && withinCeiling ? money(period.minimumWage * Math.max(0, initialPercent - band * payrollRules.deductionBandReduction) / 100) : 0;
   const youthDeduction = input.mainJob && withinCeiling && input.youthEligible ? money(period.minimumWage * payrollRules.youthDeductionPercent / 100) : 0;
   const childDeduction = input.mainJob ? input.schoolChildren * payrollRules.schoolChildDeduction : 0;
-  const mealValue = money((input.mealTickets ?? 0) * (input.mealTicketValue ?? 0));
-  const mealCass = Math.round(mealValue * payrollRules.mealTicketCass / 100);
-  const monthlyCap = (eur: number) => money(eur * (input.eurRate ?? 0) / 12);
-  const pillar3Deduction = input.mainJob ? Math.min(input.pillar3 ?? 0, monthlyCap(payrollRules.voluntaryPensionAnnualEur)) : 0;
-  const healthDeduction = input.mainJob ? Math.min(input.healthInsurance ?? 0, monthlyCap(payrollRules.healthInsuranceAnnualEur)) : 0;
+  const mealCass = Math.round((contributionBase + mealValue) * payrollRules.mealTicketCass / 100) - cass;
+  const remainingCap = (cap: number, used: number) => money(Math.max(0, cap - used) * (input.eurRate ?? 0));
+  const pillar3Deduction = input.mainJob ? Math.min(input.pillar3 ?? 0, remainingCap(payrollRules.voluntaryPensionAnnualEur, input.pillar3UsedEur ?? 0)) : 0;
+  const healthDeduction = input.mainJob ? Math.min(input.healthInsurance ?? 0, remainingCap(payrollRules.healthInsuranceAnnualEur, input.healthUsedEur ?? 0)) : 0;
   const unionDeduction = input.mainJob ? (input.unionDues ?? 0) : 0;
   const availableTaxBase = Math.max(0, money(contributionBase - cas - cass + mealValue - mealCass));
   const personalDeduction = Math.min(availableTaxBase, money(basicDeduction + youthDeduction + childDeduction));
@@ -47,7 +50,7 @@ export function salaryEstimate(input: SalaryInput) {
   return { gross, exempt, contributionBase, cas, cass, cam, basicDeduction, youthDeduction, childDeduction,
     personalDeduction, otherDeduction, pillar3Deduction, healthDeduction, unionDeduction, mealValue, mealCass,
     taxBase, incomeTax, net: money(gross - cas - cass - mealCass - incomeTax), totalNet: money(gross - cas - cass - mealCass - incomeTax + mealValue),
-    employerCost: money(gross + cam), totalTaxes: money(cas + cass + mealCass + incomeTax + cam) };
+    employerCost: money(gross + cam + mealValue), totalTaxes: money(cas + cass + mealCass + incomeTax + cam) };
 }
 
 export type WorkPayInput = {

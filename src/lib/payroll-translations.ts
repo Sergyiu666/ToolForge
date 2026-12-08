@@ -93,4 +93,10 @@ export const payrollRomanian: Record<string, string> = {
   'Language': 'Limbă',
   'Switch to English': 'Comută în engleză',
   'Switch to Romanian': 'Comută în română',
+  'Pension allowance used earlier this year (EUR)': 'Plafon pensie utilizat anterior în acest an (EUR)',
+  'Health allowance used earlier this year (EUR)': 'Plafon sănătate utilizat anterior în acest an (EUR)',
+  'Enter a positive meal ticket value.': 'Introduceți o valoare pozitivă pentru tichetul de masă.',
+  'Search by name. Use arrow keys and Enter to open a tool.': 'Caută după nume. Folosește săgețile și Enter pentru a deschide un instrument.',
+  '↑ ↓ Navigate · Enter Open · Esc Close': '↑ ↓ Navigare · Enter Deschide · Esc Închide',
+  'Use the month-end BNR EUR rate and prior deductions from all employers. Enter only legally granted meal tickets within the applicable face-value limit and worked days. Voucher taxes are withheld from cash; the full voucher value remains on the card. Pension, health and union payments are assumed paid separately, not withheld from the displayed net salary. Do not repeat them in other deductions.': 'Folosește cursul BNR EUR de la sfârșitul lunii și deducerile anterioare de la toți angajatorii. Introdu numai tichete acordate legal, în limita valorii nominale aplicabile și a zilelor lucrate. Taxele pe tichete se rețin din salariul în bani; valoarea integrală rămâne pe card. Plățile pentru pensie, sănătate și sindicat sunt considerate achitate separat, nu reținute din salariul net afișat. Nu le repeta în alte deduceri.',
 };

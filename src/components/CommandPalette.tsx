@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Languages, Search } from "lucide-react";
-import { categories } from "@/lib/tools";
+import { searchableGroups, searchScore } from "@/lib/tool-search";
 import { useI18n } from "@/components/LanguageProvider";
 import { Button } from "@/components/ui/button";
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from "@/components/ui/command";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from "@/components/ui/command";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export function CommandPalette() {
   const { t, language, setLanguage } = useI18n();
@@ -23,16 +24,18 @@ export function CommandPalette() {
     <Button variant="outline" size="sm" onClick={() => setOpen(true)} aria-label={t("Search tools")} className="gap-2 text-muted-foreground">
       <Search /><span className="hidden sm:inline">{t("Search tools…")}</span><kbd className="hidden rounded border border-border px-1.5 text-[10px] sm:inline">Ctrl K</kbd>
     </Button>
-    <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder={t("Search tools…")} />
-      <CommandList>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="max-w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-xl border-primary/30 bg-popover/95 p-0 shadow-2xl backdrop-blur-xl">
+      <DialogTitle className="sr-only">{t("Search tools")}</DialogTitle>
+      <DialogDescription className="sr-only">{t("Search by name. Use arrow keys and Enter to open a tool.")}</DialogDescription>
+      <Command filter={searchScore}>
+      <CommandInput placeholder={t("Search tools…")} aria-label={t("Search tools")} />
+      <CommandList className="max-h-[min(60vh,28rem)]">
         <CommandEmpty>{t("No tools found.")}</CommandEmpty>
-        {categories.map((c) => {
-          const live = c.tools.filter((tool) => tool.href);
-          const seen = new Set<string>();
-          return live.length ? <CommandGroup key={c.slug} heading={t(c.name)}>
-            {live.filter((tool) => !seen.has(tool.href ?? "") && seen.add(tool.href ?? "")).map((tool) => (
-              <CommandItem key={tool.name} value={`${t(tool.name)} ${tool.name} ${t(tool.description)}`} onSelect={() => { setOpen(false); if (tool.href) void navigate({ to: tool.href }); }}>
+        {searchableGroups.map((c) => {
+          return c.tools.length ? <CommandGroup key={c.slug} heading={t(c.name)}>
+            {c.tools.map((tool) => (
+              <CommandItem key={tool.name} value={`${t(tool.name)} ${tool.name} ${t(tool.description)} ${c.name} ${t(c.name)}`} onSelect={() => { setOpen(false); if (tool.href) void navigate({ to: tool.href }); }}>
                 <div className="min-w-0"><div className="truncate">{t(tool.name)}</div><div className="truncate text-xs text-muted-foreground">{t(tool.description)}</div></div>
               </CommandItem>
             ))}
@@ -45,6 +48,9 @@ export function CommandPalette() {
           </CommandItem>
         </CommandGroup>
       </CommandList>
-    </CommandDialog>
+      <div className="border-t border-border px-4 py-2 text-xs text-muted-foreground">{t("↑ ↓ Navigate · Enter Open · Esc Close")}</div>
+      </Command>
+      </DialogContent>
+    </Dialog>
   </>;
 }

@@ -3,6 +3,10 @@
 ## Homepage refresh
 - [x] Bento spotlight layout, category filters, catalog-backed quick links and Romanian/English labels; verify desktop and mobile.
 
+## Current additions
+- [x] Global command palette: catalog-backed bilingual search, keyboard shortcuts and mobile button; desktop/mobile browser verification.
+- [x] Salary meal tickets and eligible deductions: remaining annual pension/health allowances, union dues, cash/card totals and translated CSV; 115 tests passing, English CSV readback and Romanian/English browser checks.
+
 ## Done
 - Bulk CUI lookup (ANAF v9, CSV/XLSX import, postal review, exports)
 - Navigation: Finance & Accounting, HR, Sales; shared rates file (src/config/rates.ts)

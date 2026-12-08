@@ -24,3 +24,5 @@
 - UI localization uses a shared React language context and explicit translation dictionary; storage is read after hydration to preserve SSR consistency, and imported data plus ERP column identifiers remain unchanged.
 - Payroll and work-pay arithmetic lives in the client-safe tested payroll helper; statutory defaults and bounded verified periods stay in the shared rates configuration so unknown dates never inherit tax rules.
 - Phase-specific payroll translations extend the shared dictionary separately so new tools can be bilingual without coupling delivery to the deferred cross-module localization sweep.
+- Global tool search derives unique live destinations from the shared catalog and indexes both language labels, keeping navigation consistent with module pages.
+- Salary benefit deductions use remaining annual EUR allowances and a user-entered month-end rate, not monthly twelfths; meal vouchers affect deduction income and cash withholding separately from their card value.
