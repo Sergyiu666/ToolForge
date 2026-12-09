@@ -36,9 +36,14 @@
 - 28 payroll tests; full suite 103 tests passing; both tools checked through HR navigation on desktop and mobile, including Romanian/English, CSV readback and validation
 - Only prerequisite translation-variable crashes were corrected to keep navigation/build working; the broader Phase 4 review remains deferred
 
+## Phase 9 (current priority)
+- [ ] DSO & Cash Conversion Cycle: validated calculations, scenario impact and CSV.
+- [ ] Client Credit Risk: official ANAF and court lookup plus user-entered payment history; transparent policy and unknown-data handling.
+- [ ] Put-in-Default Notice: multiple overdue invoices, contractual penalties, editable bilingual draft and text export.
+- [ ] Verify all three tools, search/navigation, desktop/mobile and tests.
+
 ## Next (in order)
 - Phase 4 (deferred): Complete language switch/localization and remaining errors during the later combined localization and multi-error review
 - Phase 7: PFA vs SRL simulator
-- Phase 5: Invoice generator (may be scrapped)
 - Phase 8b: Audit & fix earlier phases
 - [HOLD] PFA vs SRL (needs verified official rates)

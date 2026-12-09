@@ -21,11 +21,14 @@ import { Route as ToolsHrOvertimeCalculatorRouteImport } from './routes/tools.hr
 import { Route as ToolsHrSalaryCalculatorRouteImport } from './routes/tools.hr.salary-calculator'
 import { Route as ToolsHrVacationTrackerRouteImport } from './routes/tools.hr.vacation-tracker'
 import { Route as ToolsHrWorkingDaysRouteImport } from './routes/tools.hr.working-days'
+import { Route as ToolsSalesCashCycleRouteImport } from './routes/tools.sales.cash-cycle'
+import { Route as ToolsSalesClientCreditRiskRouteImport } from './routes/tools.sales.client-credit-risk'
 import { Route as ToolsSalesCommissionCalculatorRouteImport } from './routes/tools.sales.commission-calculator'
 import { Route as ToolsSalesCompanyInsightsRouteImport } from './routes/tools.sales.company-insights'
 import { Route as ToolsSalesDiscountCalculatorRouteImport } from './routes/tools.sales.discount-calculator'
 import { Route as ToolsSalesMarginMarkupRouteImport } from './routes/tools.sales.margin-markup'
 import { Route as ToolsSalesPaymentDueDateRouteImport } from './routes/tools.sales.payment-due-date'
+import { Route as ToolsSalesPaymentNoticeRouteImport } from './routes/tools.sales.payment-notice'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +97,17 @@ const ToolsHrWorkingDaysRoute = ToolsHrWorkingDaysRouteImport.update({
   path: '/tools/hr/working-days',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsSalesCashCycleRoute = ToolsSalesCashCycleRouteImport.update({
+  id: '/tools/sales/cash-cycle',
+  path: '/tools/sales/cash-cycle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsSalesClientCreditRiskRoute =
+  ToolsSalesClientCreditRiskRouteImport.update({
+    id: '/tools/sales/client-credit-risk',
+    path: '/tools/sales/client-credit-risk',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ToolsSalesCommissionCalculatorRoute =
   ToolsSalesCommissionCalculatorRouteImport.update({
     id: '/tools/sales/commission-calculator',
@@ -123,6 +137,11 @@ const ToolsSalesPaymentDueDateRoute =
     path: '/tools/sales/payment-due-date',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ToolsSalesPaymentNoticeRoute = ToolsSalesPaymentNoticeRouteImport.update({
+  id: '/tools/sales/payment-notice',
+  path: '/tools/sales/payment-notice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -137,11 +156,14 @@ export interface FileRoutesByFullPath {
   '/tools/hr/salary-calculator': typeof ToolsHrSalaryCalculatorRoute
   '/tools/hr/vacation-tracker': typeof ToolsHrVacationTrackerRoute
   '/tools/hr/working-days': typeof ToolsHrWorkingDaysRoute
+  '/tools/sales/cash-cycle': typeof ToolsSalesCashCycleRoute
+  '/tools/sales/client-credit-risk': typeof ToolsSalesClientCreditRiskRoute
   '/tools/sales/commission-calculator': typeof ToolsSalesCommissionCalculatorRoute
   '/tools/sales/company-insights': typeof ToolsSalesCompanyInsightsRoute
   '/tools/sales/discount-calculator': typeof ToolsSalesDiscountCalculatorRoute
   '/tools/sales/margin-markup': typeof ToolsSalesMarginMarkupRoute
   '/tools/sales/payment-due-date': typeof ToolsSalesPaymentDueDateRoute
+  '/tools/sales/payment-notice': typeof ToolsSalesPaymentNoticeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -156,11 +178,14 @@ export interface FileRoutesByTo {
   '/tools/hr/salary-calculator': typeof ToolsHrSalaryCalculatorRoute
   '/tools/hr/vacation-tracker': typeof ToolsHrVacationTrackerRoute
   '/tools/hr/working-days': typeof ToolsHrWorkingDaysRoute
+  '/tools/sales/cash-cycle': typeof ToolsSalesCashCycleRoute
+  '/tools/sales/client-credit-risk': typeof ToolsSalesClientCreditRiskRoute
   '/tools/sales/commission-calculator': typeof ToolsSalesCommissionCalculatorRoute
   '/tools/sales/company-insights': typeof ToolsSalesCompanyInsightsRoute
   '/tools/sales/discount-calculator': typeof ToolsSalesDiscountCalculatorRoute
   '/tools/sales/margin-markup': typeof ToolsSalesMarginMarkupRoute
   '/tools/sales/payment-due-date': typeof ToolsSalesPaymentDueDateRoute
+  '/tools/sales/payment-notice': typeof ToolsSalesPaymentNoticeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -176,11 +201,14 @@ export interface FileRoutesById {
   '/tools/hr/salary-calculator': typeof ToolsHrSalaryCalculatorRoute
   '/tools/hr/vacation-tracker': typeof ToolsHrVacationTrackerRoute
   '/tools/hr/working-days': typeof ToolsHrWorkingDaysRoute
+  '/tools/sales/cash-cycle': typeof ToolsSalesCashCycleRoute
+  '/tools/sales/client-credit-risk': typeof ToolsSalesClientCreditRiskRoute
   '/tools/sales/commission-calculator': typeof ToolsSalesCommissionCalculatorRoute
   '/tools/sales/company-insights': typeof ToolsSalesCompanyInsightsRoute
   '/tools/sales/discount-calculator': typeof ToolsSalesDiscountCalculatorRoute
   '/tools/sales/margin-markup': typeof ToolsSalesMarginMarkupRoute
   '/tools/sales/payment-due-date': typeof ToolsSalesPaymentDueDateRoute
+  '/tools/sales/payment-notice': typeof ToolsSalesPaymentNoticeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -197,11 +225,14 @@ export interface FileRouteTypes {
     | '/tools/hr/salary-calculator'
     | '/tools/hr/vacation-tracker'
     | '/tools/hr/working-days'
+    | '/tools/sales/cash-cycle'
+    | '/tools/sales/client-credit-risk'
     | '/tools/sales/commission-calculator'
     | '/tools/sales/company-insights'
     | '/tools/sales/discount-calculator'
     | '/tools/sales/margin-markup'
     | '/tools/sales/payment-due-date'
+    | '/tools/sales/payment-notice'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -216,11 +247,14 @@ export interface FileRouteTypes {
     | '/tools/hr/salary-calculator'
     | '/tools/hr/vacation-tracker'
     | '/tools/hr/working-days'
+    | '/tools/sales/cash-cycle'
+    | '/tools/sales/client-credit-risk'
     | '/tools/sales/commission-calculator'
     | '/tools/sales/company-insights'
     | '/tools/sales/discount-calculator'
     | '/tools/sales/margin-markup'
     | '/tools/sales/payment-due-date'
+    | '/tools/sales/payment-notice'
   id:
     | '__root__'
     | '/'
@@ -235,11 +269,14 @@ export interface FileRouteTypes {
     | '/tools/hr/salary-calculator'
     | '/tools/hr/vacation-tracker'
     | '/tools/hr/working-days'
+    | '/tools/sales/cash-cycle'
+    | '/tools/sales/client-credit-risk'
     | '/tools/sales/commission-calculator'
     | '/tools/sales/company-insights'
     | '/tools/sales/discount-calculator'
     | '/tools/sales/margin-markup'
     | '/tools/sales/payment-due-date'
+    | '/tools/sales/payment-notice'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -255,11 +292,14 @@ export interface RootRouteChildren {
   ToolsHrSalaryCalculatorRoute: typeof ToolsHrSalaryCalculatorRoute
   ToolsHrVacationTrackerRoute: typeof ToolsHrVacationTrackerRoute
   ToolsHrWorkingDaysRoute: typeof ToolsHrWorkingDaysRoute
+  ToolsSalesCashCycleRoute: typeof ToolsSalesCashCycleRoute
+  ToolsSalesClientCreditRiskRoute: typeof ToolsSalesClientCreditRiskRoute
   ToolsSalesCommissionCalculatorRoute: typeof ToolsSalesCommissionCalculatorRoute
   ToolsSalesCompanyInsightsRoute: typeof ToolsSalesCompanyInsightsRoute
   ToolsSalesDiscountCalculatorRoute: typeof ToolsSalesDiscountCalculatorRoute
   ToolsSalesMarginMarkupRoute: typeof ToolsSalesMarginMarkupRoute
   ToolsSalesPaymentDueDateRoute: typeof ToolsSalesPaymentDueDateRoute
+  ToolsSalesPaymentNoticeRoute: typeof ToolsSalesPaymentNoticeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -348,6 +388,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsHrWorkingDaysRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/sales/cash-cycle': {
+      id: '/tools/sales/cash-cycle'
+      path: '/tools/sales/cash-cycle'
+      fullPath: '/tools/sales/cash-cycle'
+      preLoaderRoute: typeof ToolsSalesCashCycleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/sales/client-credit-risk': {
+      id: '/tools/sales/client-credit-risk'
+      path: '/tools/sales/client-credit-risk'
+      fullPath: '/tools/sales/client-credit-risk'
+      preLoaderRoute: typeof ToolsSalesClientCreditRiskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/sales/commission-calculator': {
       id: '/tools/sales/commission-calculator'
       path: '/tools/sales/commission-calculator'
@@ -383,6 +437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsSalesPaymentDueDateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/sales/payment-notice': {
+      id: '/tools/sales/payment-notice'
+      path: '/tools/sales/payment-notice'
+      fullPath: '/tools/sales/payment-notice'
+      preLoaderRoute: typeof ToolsSalesPaymentNoticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -399,11 +460,14 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsHrSalaryCalculatorRoute: ToolsHrSalaryCalculatorRoute,
   ToolsHrVacationTrackerRoute: ToolsHrVacationTrackerRoute,
   ToolsHrWorkingDaysRoute: ToolsHrWorkingDaysRoute,
+  ToolsSalesCashCycleRoute: ToolsSalesCashCycleRoute,
+  ToolsSalesClientCreditRiskRoute: ToolsSalesClientCreditRiskRoute,
   ToolsSalesCommissionCalculatorRoute: ToolsSalesCommissionCalculatorRoute,
   ToolsSalesCompanyInsightsRoute: ToolsSalesCompanyInsightsRoute,
   ToolsSalesDiscountCalculatorRoute: ToolsSalesDiscountCalculatorRoute,
   ToolsSalesMarginMarkupRoute: ToolsSalesMarginMarkupRoute,
   ToolsSalesPaymentDueDateRoute: ToolsSalesPaymentDueDateRoute,
+  ToolsSalesPaymentNoticeRoute: ToolsSalesPaymentNoticeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

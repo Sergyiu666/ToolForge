@@ -26,3 +26,7 @@
 - Phase-specific payroll translations extend the shared dictionary separately so new tools can be bilingual without coupling delivery to the deferred cross-module localization sweep.
 - Global tool search derives unique live destinations from the shared catalog and indexes both language labels, keeping navigation consistent with module pages.
 - Salary benefit deductions use remaining annual EUR allowances and a user-entered month-end rate, not monthly twelfths; meal vouchers affect deduction income and cash withholding separately from their card value.
+
+- Phase 9 sales calculations live in the client-safe tested sales-phase9 helper; cash-cycle inputs use one consistent period and notice penalties use only user-entered contractual rates.
+- Client credit risk reuses public companyProfileFn/courtCasesFn with useServerFn and useMutation; missing or stale evidence blocks scores, court name matches require manual review, and illustrative policy scores never auto-approve credit.
+- Notice drafts remain in page state, clear when source inputs change, and download as editable text; the tool never sends notices or claims proof of legal service.

@@ -1,5 +1,6 @@
 import type { Language } from './language';
 import { payrollRomanian } from './payroll-translations';
+import { salesPhase9Romanian } from './sales-phase9-translations';
 
 const ro: Record<string, string> = {
   "Finance & Accounting": "Finanțe și contabilitate",
@@ -455,6 +456,6 @@ const ro: Record<string, string> = {
 };
 
 export function translate(language: Language, text: string, ...values: (string | number)[]): string {
-  const template = language === 'ro' ? payrollRomanian[text] ?? ro[text] ?? text : text;
+  const template = language === 'ro' ? salesPhase9Romanian[text] ?? payrollRomanian[text] ?? ro[text] ?? text : text;
   return template.replace(/\{(\d+)\}/g, (match, index: string) => String(values[Number(index)] ?? match));
 }

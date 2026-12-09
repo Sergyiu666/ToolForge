@@ -8,13 +8,17 @@ describe("tool catalog scope", () => {
   });
   it("every live tool has a destination", () => {
     const live = categories.flatMap(category => category.tools).filter(tool => tool.live);
-    expect(live).toHaveLength(15);
+    expect(live).toHaveLength(18);
     expect(live.every(tool => tool.href)).toBe(true);
-    expect(categories.map(category => category.tools.length)).toEqual([8, 5, 5]);
+    expect(categories.map(category => category.tools.length)).toEqual([7, 5, 8]);
   });
   it('places late penalties in Sales, not Finance', () => {
     expect(getCategory('sales')?.tools.find(t => t.href === '/tools/sales/payment-due-date')?.live).toBe(true);
     expect(getCategory('finance')?.tools.some(t => t.name === 'Payment Due Date & Late Penalties')).toBe(false);
+  });
+  it('makes all Phase 9 tools live in Sales', () => {
+    const tools = getCategory('sales')?.tools.filter(tool => ['/tools/sales/cash-cycle', '/tools/sales/client-credit-risk', '/tools/sales/payment-notice'].includes(tool.href ?? ''));
+    expect(tools).toHaveLength(3); expect(tools?.every(tool => tool.live)).toBe(true);
   });
   it('makes both Phase 6 calculators available in HR', () => {
     const tools = getCategory('hr')?.tools.filter(tool => tool.href === '/tools/hr/salary-calculator' || tool.href === '/tools/hr/overtime-calculator');
