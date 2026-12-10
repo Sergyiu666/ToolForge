@@ -36,11 +36,11 @@
 - 28 payroll tests; full suite 103 tests passing; both tools checked through HR navigation on desktop and mobile, including Romanian/English, CSV readback and validation
 - Only prerequisite translation-variable crashes were corrected to keep navigation/build working; the broader Phase 4 review remains deferred
 
-## Phase 9 (current priority)
-- [ ] DSO & Cash Conversion Cycle: validated calculations, scenario impact and CSV.
-- [ ] Client Credit Risk: official ANAF and court lookup plus user-entered payment history; transparent policy and unknown-data handling.
-- [ ] Put-in-Default Notice: multiple overdue invoices, contractual penalties, editable bilingual draft and text export.
-- [ ] Verify all three tools, search/navigation, desktop/mobile and tests.
+## Phase 9 (complete)
+- [x] DSO & Cash Conversion Cycle: validated calculations, scenario impact and CSV.
+- [x] Client Credit Risk: official ANAF and court lookup plus user-entered payment history; transparent policy and unknown-data handling.
+- [x] Put-in-Default Notice: multiple overdue invoices, contractual penalties, editable bilingual draft and text export.
+- [x] Verified live ANAF/court lookup, cash-cycle CSV, editable EN/RO notice downloads, invalid-input handling, mobile pages and global search; 128 tests pass.
 
 ## Next (in order)
 - Phase 4 (deferred): Complete language switch/localization and remaining errors during the later combined localization and multi-error review

@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { cashCycle, creditRisk, noticeLedger, noticeText, type NoticeInput } from './sales-phase9';
+import { cashCycle, creditRisk, noticeLedger, noticeText, salesNumber, type NoticeInput } from './sales-phase9';
 import type { FinancialYear } from './insights';
 const cycle = { days: 360, sales: 360000, cost: 180000, purchases: 180000, receivables: 30000, inventory: 20000, payables: 15000, targetDso: 20 };
 const financial: FinancialYear = { year: 2025, equity: 1000, netProfit: 100, netLoss: 0, turnover: null, revenue: null, expenses: null, employees: null, debts: null, cash: null };
 const risk = { fiscal: 'Activ', financial, checkedYear: 2026, overduePct: 0, low: 25, high: 50 };
 const notice: NoticeInput = { creditor: 'Creditor', debtor: 'Debtor', contract: 'Contract 1', account: 'Account 1', currency: 'RON', asOf: '2026-12-09', deadline: '2026-12-20', invoices: [{ reference: 'INV1', due: '2026-11-09', amount: 1000, dailyRate: 0.1 }] };
 describe('Phase 9 cash cycle', () => {
+  it('rejects partially numeric text and blank inputs while supporting decimal commas', () => { expect(salesNumber('12abc')).toBeNaN(); expect(salesNumber('')).toBeNaN(); expect(salesNumber('12,5')).toBe(12.5); });
   it('uses credit sales, cost and credit purchases with the same period', () => expect(cashCycle(cycle)).toEqual({ dso: 30, dio: 40, dpo: 30, ccc: 40, targetCcc: 30, released: 10000 }));
   it('supports negative cash cycles and negative scenario releases', () => expect(cashCycle({ ...cycle, payables: 50000, targetDso: 40 })).toMatchObject({ ccc: -30, released: -10000 }));
   it('rejects invalid denominators and fractional days', () => { expect(cashCycle({ ...cycle, purchases: 0 })).toBeNull(); expect(cashCycle({ ...cycle, days: 30.5 })).toBeNull(); expect(cashCycle({ ...cycle, sales: NaN })).toBeNull(); });

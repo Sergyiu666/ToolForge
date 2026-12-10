@@ -30,3 +30,4 @@
 - Phase 9 sales calculations live in the client-safe tested sales-phase9 helper; cash-cycle inputs use one consistent period and notice penalties use only user-entered contractual rates.
 - Client credit risk reuses public companyProfileFn/courtCasesFn with useServerFn and useMutation; missing or stale evidence blocks scores, court name matches require manual review, and illustrative policy scores never auto-approve credit.
 - Notice drafts remain in page state, clear when source inputs change, and download as editable text; the tool never sends notices or claims proof of legal service.
+- Phase 9 translations extend the shared dictionary in sales-phase9-translations.ts so these tools remain bilingual without expanding the deferred cross-module review.
