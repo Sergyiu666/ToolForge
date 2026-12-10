@@ -47,3 +47,22 @@
 - Phase 7: PFA vs SRL simulator
 - Phase 8b: Audit & fix earlier phases
 - [HOLD] PFA vs SRL (needs verified official rates)
+
+## Current catalog and design alignment
+- [x] List all approved Phase 10–19 tools as Soon, including student summer employment support.
+- [x] Add the Phase 20 Legal & Corporate Affairs module as planned, without inventing legal tools.
+- [ ] Add an optional homepage-style display switch, retaining the current appearance by default; translate planned listings and category labels.
+- [ ] Audit existing compiler/test failures and browser navigation, including mobile; fix confirmed errors.
+
+## Planned tool delivery (Soon listings only, not implemented)
+- Phase 10: e-Factura CIUS, e-Transport UIT, AFM packaging contributions.
+- Phase 11: fixed asset depreciation, corporate property tax.
+- Phase 12: multi-currency quotes, break-even and target margin.
+- Phase 13: medical/FNUASS, parental and paternity leave.
+- Phase 14: notice/vacation payoff, unpaid leave, special events, training leave.
+- Phase 15: shifts/rest, weekend/holiday work, flexible hours, standby/on-call.
+- Phase 16: probation, resignation notice, REGES deadlines.
+- Phase 17: disciplinary inquiry, dismissal/severance.
+- Phase 18: garnishments, disabled persons fund, meal tickets/benefits optimizer.
+- Phase 19: hazardous conditions, employer Pillar III, employer health benefits, student summer subsidy.
+- Phase 20: Legal & Corporate Affairs foundation; individual legal tools await selection.

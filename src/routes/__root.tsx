@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { LanguageProvider, useI18n } from '@/components/LanguageProvider';
+import { DisplayProvider } from '@/components/DisplayProvider';
 import { Button } from '@/components/ui/button';
 
 function NotFoundComponent() {
@@ -111,7 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider><DisplayProvider>{children}</DisplayProvider></LanguageProvider>
         <Scripts />
       </body>
     </html>

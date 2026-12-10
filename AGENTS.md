@@ -9,6 +9,9 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Tool catalog lives in src/lib/tools.ts; each category renders at /tools/$category (single data source keeps nav and pages in sync).
+- Planned tools carry a phase number and no live destination; the legal module stays empty until individual tools are approved, avoiding misleading links.
+- DisplayProvider keeps the optional homepage card style across navigation; read browser preferences after hydration so classic remains the SSR default.
+- Upcoming tool translations live in upcoming-translations.ts and extend the shared dictionary to keep roadmap listings bilingual.
 - Shared category dropdowns and home cards read the tool catalog; homepage filters and counts use unique live destinations with typed router links so navigation cannot diverge from the catalog.
 - Romanian tax defaults live only in src/config/rates.ts; date selection excludes unknown effective dates, while the manual VAT calculator may explicitly retain the unverified legacy default to preserve existing behavior.
 - Company lookup uses public read-only server functions for official registries, processes bounded batches, and keeps imported lists and results in page state to avoid storing user files unnecessarily.

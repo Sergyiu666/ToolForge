@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { categories } from "@/lib/tools";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, PanelsTopLeft } from "lucide-react";
+import { useDisplay } from '@/components/DisplayProvider';
 import { Button } from "@/components/ui/button";
 import { useI18n } from '@/components/LanguageProvider';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -9,6 +10,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const { t, language, setLanguage } = useI18n();
+  const { bento, toggle } = useDisplay();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur">
@@ -16,7 +18,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <Link to="/" className="font-display text-xl font-bold">
             Tool<span className="text-gradient">forge</span>
           </Link>
-          <div className="flex shrink-0 items-center gap-2 sm:order-last"><CommandPalette /><div role="group" aria-label="Language / Limbă" className="flex gap-1">
+          <div className="flex shrink-0 items-center gap-2 sm:order-last"><Button size="icon" variant={bento ? 'secondary' : 'ghost'} aria-label={t('Homepage-style cards')} title={t('Homepage-style cards')} aria-pressed={bento} onClick={toggle}><PanelsTopLeft aria-hidden="true" /></Button><CommandPalette /><div role="group" aria-label="Language / Limbă" className="flex gap-1">
             <Button size="sm" variant={language === 'ro' ? 'secondary' : 'ghost'} aria-pressed={language === 'ro'} onClick={() => setLanguage('ro')}>RO</Button>
             <Button size="sm" variant={language === 'en' ? 'secondary' : 'ghost'} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</Button>
           </div></div>
@@ -26,7 +28,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="px-2 sm:px-3">{t(c.name)}<ChevronDown aria-hidden="true" /></Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-72 max-w-[calc(100vw-2rem)]">
+                <DropdownMenuContent align="end" className="max-h-[60vh] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto">
                   <DropdownMenuItem asChild>
                     <Link to="/tools/$category" params={{ category: c.slug }}>{t('All {0} tools', t(c.name))}</Link>
                   </DropdownMenuItem>

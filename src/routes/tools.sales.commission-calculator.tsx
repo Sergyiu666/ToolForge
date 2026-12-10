@@ -14,17 +14,17 @@ function Page() {
   const [sales, setSales] = useState("");
   const [tiers, setTiers] = useState([{ upTo: "", rate: "" }]);
   const s = num(sales);
-  const parsed = tiers.map((t, i) => ({ upTo: i === tiers.length - 1 ? null : num(t.upTo), ratePct: num(t.rate) }));
+  const parsed = tiers.map((tier, i) => ({ upTo: i === tiers.length - 1 ? null : num(tier.upTo), ratePct: num(tier.rate) }));
   const valid = s > 0 && parsed.every((tier, i) => tier.ratePct >= 0 && (tier.upTo === null || (tier.upTo > 0 && (i === 0 || tier.upTo > (parsed[i - 1]?.upTo ?? 0)))));
   const r = valid ? tieredCommission(s, parsed) : null;
-  const set = (i: number, k: "upTo" | "rate", v: string) => setTiers((x) => x.map((t, j) => (j === i ? { ...t, [k]: v } : t)));
+  const set = (i: number, k: "upTo" | "rate", v: string) => setTiers((x) => x.map((tier, j) => (j === i ? { ...tier, [k]: v } : tier)));
   return (
     <ToolPage category="sales" categoryName={t("Sales")} title={t("Commission Calculator")} intro={t("Each rate applies only to the part of sales inside its band. The last band has no upper limit.")}>
       <Field label={t("Total sales")} value={sales} onChange={setSales} />
       <div className="mt-4 space-y-3">
         {tiers.map((tier, i) => (
           <div key={i} className="grid gap-3 sm:grid-cols-2">
-            {i === tiers.length - 1 ? <div className="self-end pb-3 text-sm text-muted-foreground">{t("Band")} {i + 1}: above the previous limit</div> : <Field label={t("Band {0}: sales up to", i + 1)} value={tier.upTo} onChange={(v) => set(i, "upTo", v)} />}
+            {i === tiers.length - 1 ? <div className="self-end pb-3 text-sm text-muted-foreground">{t("Band {0}: above the previous limit", i + 1)}</div> : <Field label={t("Band {0}: sales up to", i + 1)} value={tier.upTo} onChange={(v) => set(i, "upTo", v)} />}
             <Field label={t("Rate (%)")} value={tier.rate} onChange={(v) => set(i, "rate", v)} />
           </div>
         ))}

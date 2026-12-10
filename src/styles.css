@@ -141,3 +141,15 @@
     transform: translateY(-3px);
   }
 }
+
+/* Optional homepage-style surfaces; classic appearance remains unchanged. */
+[data-display-style="bento"] .card-glow {
+  border-radius: 0.5rem;
+  box-shadow: none;
+  transform: none;
+}
+[data-display-style="bento"] .card-glow:hover {
+  box-shadow: none;
+  transform: none;
+}
+[data-display-style="bento"] .hero-glow { opacity: 0.2; }
